@@ -35,7 +35,7 @@ jobs:
         no-cache: true
         platforms: linux/amd64,linux/arm64
         context: resolute
-        tags: rocker/r2u:resolute,rocker/r2u:26.04
+        tags: rocker/r2u:resolute,rocker/r2u:26.04,rocker/r2u:latest
 
   dual-platform-noble:
     runs-on: ubuntu-latest
@@ -59,13 +59,12 @@ jobs:
         no-cache: true
         platforms: linux/amd64,linux/arm64
         context: noble
-        tags: rocker/r2u:noble,rocker/r2u:24.04,rocker/r2u:latest
-
+        tags: rocker/r2u:noble,rocker/r2u:24.04
         
-  dual-platform-noble_ci:
-    needs: dual-platform-noble
+  dual-platform-resolute_ci:
+    needs: dual-platform-resolute
     runs-on: ubuntu-latest
-    name: 24.04 ci (amd64, arm64)
+    name: 26.04 ci (amd64, arm64)
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -84,8 +83,8 @@ jobs:
         push: true
         no-cache: true
         platforms: linux/amd64,linux/arm64
-        context: noble_ci
-        tags: rocker/r2u4ci:noble,rocker/r2u4ci:24.04,rocker/r2u4ci:latest
+        context: resolute_ci
+        tags: rocker/r2u4ci:resolute,rocker/r2u4ci:26.04,rocker/r2u4ci:latest
 
         
   matrix:
